@@ -1,4 +1,4 @@
-import { Piece, Side, rc, applyMoveOnBoard } from './game'
+import { Piece, Side, rc, applyMoveOnBoard, Move } from './game'
 
 const CN_NUM = ['一','二','三','四','五','六','七','八','九']
 
@@ -65,15 +65,14 @@ export function moveToNotation(board: (Piece | null)[], from: number, to: number
   return `${prefix}${name}${fromFile}${action}${target}`
 }
 
-export function notationForMoves(moves: { from:number, to:number, capture?: Piece | null }[], baseBoard: (Piece | null)[]): string[]{
+export function notationForMoves(moves: Move[], baseBoard: (Piece | null)[]): string[]{
   let b = baseBoard.slice()
   const lines: string[] = []
   for (let i=0;i<moves.length;i++){
-    const m = moves[i]
+    const m = moves[i]!
     const text = moveToNotation(b, m.from, m.to)
     lines.push(text)
     b = applyMoveOnBoard(b, m)
   }
   return lines
 }
-
